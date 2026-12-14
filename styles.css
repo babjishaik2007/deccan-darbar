@@ -1,0 +1,109 @@
+/* Custom Animations & Royal Styling for Deccan Darbar */
+
+/* Smooth Ken Burns Zoom on Hero */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-bg-zoom {
+  animation: kenBurns 24s ease-in-out infinite;
+}
+
+/* Floating Saffron & Gold Ember Particles */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.spice-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #F3D778 0%, #E07A5F 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  animation: floatUp linear infinite;
+}
+
+/* Shimmer Effect on Primary Gold Buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transition: left 0.65s ease;
+}
+
+.btn-shimmer:hover::after {
+  left: 140%;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active Menu Tab Styling */
+.menu-tab.active {
+  background-color: #D4AF37;
+  color: #0F0F0F;
+  border-color: #D4AF37;
+  font-weight: 600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A342A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}

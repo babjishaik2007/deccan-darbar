@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deccan Darbar | Royal Hyderabadi Fine Dining — Jubilee Hills, Hyderabad</title>
+  <meta name="description" content="Experience the royal taste of the Nizams, reimagined. Authentic Dum Pukht biryanis, Deccani kebabs, and fine dining in Jubilee Hills, Hyderabad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0F0F',
+            charcoal: '#171614',
+            cardbg: '#1E1C19',
+            gold: '#D4AF37',
+            goldlight: '#F3D778',
+            saffron: '#E07A5F',
+            ivory: '#F8F5F0',
+            muted: '#A8A095',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-obsidian text-ivory font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+  <!-- Sticky Glassmorphism Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 lg:px-14">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center bg-gold/10 group-hover:bg-gold/20 transition-all duration-300">
+          <span class="font-serif text-gold text-xl font-bold tracking-wider">DD</span>
+        </div>
+        <div>
+          <span class="font-serif text-2xl font-bold tracking-wide text-ivory block leading-none">DECCAN DARBAR</span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-gold block mt-1">Jubilee Hills · Hyderabad</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-ivory/85">
+        <a href="#story" class="hover:text-gold transition-colors">Our Heritage</a>
+        <a href="#specials" class="hover:text-gold transition-colors">Chef’s Specials</a>
+        <a href="#menu" class="hover:text-gold transition-colors">Royal Menu</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Ambience</a>
+        <a href="#location" class="hover:text-gold transition-colors">Visit Us</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="cart-btn" onclick="toggleCart()" class="relative px-3.5 py-2 rounded-full border border-gold/40 bg-charcoal/80 hover:border-gold text-ivory text-xs font-medium flex items-center gap-2 transition-all">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Order</span>
+          <span id="cart-count" class="bg-gold text-obsidian font-bold text-[11px] w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <a href="#reserve" class="btn-shimmer bg-gold text-obsidian font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full hover:bg-goldlight transition-all shadow-lg shadow-gold/15">
+          Reserve a Table
+        </a>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-ivory hover:text-gold" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 mx-auto max-w-7xl rounded-2xl bg-charcoal/95 backdrop-blur-xl border border-gold/20 p-6 flex-col gap-4 text-center">
+      <a href="#story" onclick="toggleMobileMenu()" class="py-2 text-ivory hover:text-gold">Our Heritage</a>
+      <a href="#specials" onclick="toggleMobileMenu()" class="py-2 text-ivory hover:text-gold">Chef’s Specials</a>
+      <a href="#menu" onclick="toggleMobileMenu()" class="py-2 text-ivory hover:text-gold">Royal Menu</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="py-2 text-ivory hover:text-gold">Ambience</a>
+      <a href="#location" onclick="toggleMobileMenu()" class="py-2 text-ivory hover:text-gold">Visit Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <!-- Animated Ken Burns Background -->
+    <div class="absolute inset-0 z-0">
+      <div class="hero-bg-zoom w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=2000&q=80');"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12)_0%,transparent_70%)]"></div>
+    </div>
+
+    <!-- Floating Spice & Ember Particles -->
+    <div id="particles-container" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <div class="relative z-20 max-w-5xl mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/60 backdrop-blur-md mb-6 reveal">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Road No. 36, Jubilee Hills · Est. 1998</span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-ivory leading-[1.05] tracking-tight reveal">
+        The Royal Taste of the <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-goldlight to-saffron italic">Nizams</span>, Reimagined.
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg md:text-xl text-ivory/80 max-w-2xl mx-auto font-light leading-relaxed reveal">
+        Slow-cooked <em>Dum Pukht</em> heritage recipes, hand-ground Deccani spices, and candlelit royal hospitality in the heart of Hyderabad.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+        <a href="#reserve" class="btn-shimmer w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-obsidian font-semibold text-sm tracking-wide hover:bg-goldlight transition-all shadow-xl shadow-gold/20">
+          Reserve a Royal Table
+        </a>
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold/50 bg-obsidian/50 backdrop-blur-md text-ivory font-medium text-sm tracking-wide hover:border-gold hover:bg-gold/10 transition-all">
+          Explore the Menu
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-16 flex flex-col items-center gap-2 opacity-70">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-gold">Scroll to Feast</span>
+        <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Heritage / Story Section -->
+  <section id="story" class="py-24 lg:py-32 px-6 lg:px-14 relative border-t border-gold/10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Image Composition -->
+      <div class="lg:col-span-6 relative reveal">
+        <div class="relative rounded-2xl overflow-hidden border border-gold/30 shadow-2xl group">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80" alt="Traditional Copper Handi Dum Cooking" class="w-full h-[460px] object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between">
+            <div>
+              <p class="font-serif text-2xl text-gold font-semibold">Sealed in Dough, Cooked on Charcoal</p>
+              <p class="text-xs text-ivory/80 mt-0.5">Traditional Copper Degs &amp; Tamarind Wood Embers</p>
+            </div>
+          </div>
+        </div>
+        <!-- Floating Badge -->
+        <div class="hidden sm:block absolute -bottom-6 -right-6 bg-charcoal border border-gold/40 rounded-2xl p-5 shadow-2xl">
+          <p class="font-serif text-3xl font-bold text-gold">100%</p>
+          <p class="text-xs text-muted uppercase tracking-wider mt-1">Stone-Ground<br/>Potli Masala</p>
+        </div>
+      </div>
+
+      <!-- Narrative & Animated Counters -->
+      <div class="lg:col-span-6 reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-saffron font-semibold">Our Culinary Legacy</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mt-3 leading-tight">
+          Preserving the Lost Kitchens of <span class="text-gold italic">Golconda &amp; Chowmahalla</span>
+        </h2>
+        <p class="mt-6 text-ivory/75 leading-relaxed">
+          Born in Hyderabad in 1998, <strong>Deccan Darbar</strong> honours the timeless craft of the royal <em>Khansamas</em>. Every morning at dawn, our spice masters roast Kashmiri saffron, stone flower (<em>pathar ke phool</em>), and Tellicherry peppercorns to prepare our secret 32-spice <em>Potli Masala</em>.
+        </p>
+        <p class="mt-4 text-ivory/75 leading-relaxed">
+          From aged 2-year basmati layered with tender Deccan lamb to kebabs seared on heated granite slabs, every plate tells a story of patience, aroma, and celebration.
+        </p>
+
+        <!-- Animated Stat Counters -->
+        <div class="mt-10 pt-8 border-t border-gold/15 grid grid-cols-3 gap-6">
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold flex items-baseline">
+              <span class="counter" data-target="28">0</span><span>+</span>
+            </div>
+            <p class="text-xs text-muted uppercase tracking-wider mt-1">Years of Legacy</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold flex items-baseline">
+              <span class="counter" data-target="45">0</span><span>+</span>
+            </div>
+            <p class="text-xs text-muted uppercase tracking-wider mt-1">Nizami Recipes</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold text-gold flex items-baseline">
+              <span>4.9</span><span class="text-saffron ml-1">★</span>
+            </div>
+            <p class="text-xs text-muted uppercase tracking-wider mt-1">12,000+ Diners</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chef's Specials Showcase -->
+  <section id="specials" class="py-24 px-6 lg:px-14 bg-charcoal/70 border-t border-gold/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-saffron font-semibold">Crown Jewels of the Kitchen</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mt-2">Chef’s Signature Creations</h2>
+        <p class="mt-3 text-sm sm:text-base text-muted">Curated by Master Chef Ustad Fareed Ahmed — prepared in limited daily batches.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-8">
+        <!-- Special 1 -->
+        <div class="special-card group rounded-2xl bg-cardbg border border-gold/20 overflow-hidden hover:border-gold/70 transition-all duration-500 reveal">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=80" alt="Nizami Kachchi Gosht Dum Biryani" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/40 text-gold text-xs font-medium">Most Ordered</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-ivory group-hover:text-gold transition-colors">Nizami Kachchi Gosht Biryani</h3>
+              <span class="font-semibold text-gold text-lg">₹549</span>
+            </div>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Tender marinated goat morsels slow-cooked raw with saffron-infused aged basmati, caramelized birista, mint, and rose water. Served with mirchi ka salan &amp; burhani raita.
+            </p>
+            <button onclick="addToCart('Nizami Kachchi Gosht Biryani', 549)" class="mt-5 w-full py-2.5 rounded-xl border border-gold/40 text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-obsidian transition-all">
+              + Add to Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Special 2 -->
+        <div class="special-card group rounded-2xl bg-cardbg border border-gold/20 overflow-hidden hover:border-gold/70 transition-all duration-500 reveal">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80" alt="Pathar Ka Gosht" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-saffron/50 text-saffron text-xs font-medium">Granite Seared</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-ivory group-hover:text-gold transition-colors">Royal Pathar Ka Gosht</h3>
+              <span class="font-semibold text-gold text-lg">₹629</span>
+            </div>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Thinly pounded lamb fillets marinated overnight in raw papaya and roasted Deccan spices, seared live on a heated black granite stone over glowing embers.
+            </p>
+            <button onclick="addToCart('Royal Pathar Ka Gosht', 629)" class="mt-5 w-full py-2.5 rounded-xl border border-gold/40 text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-obsidian transition-all">
+              + Add to Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Special 3 -->
+        <div class="special-card group rounded-2xl bg-cardbg border border-gold/20 overflow-hidden hover:border-gold/70 transition-all duration-500 reveal">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80" alt="Shahi Double Ka Meetha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/40 text-gold text-xs font-medium">Royal Dessert</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-ivory group-hover:text-gold transition-colors">Zafrani Double Ka Meetha</h3>
+              <span class="font-semibold text-gold text-lg">₹279</span>
+            </div>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Ghee-toasted brioche soaked in cardamom-saffron rabri, crowned with roasted Iranian pistachios, Chironji nuts, and edible silver warq.
+            </p>
+            <button onclick="addToCart('Zafrani Double Ka Meetha', 279)" class="mt-5 w-full py-2.5 rounded-xl border border-gold/40 text-gold text-xs uppercase tracking-widest font-semibold hover:bg-gold hover:text-obsidian transition-all">
+              + Add to Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Filterable Menu -->
+  <section id="menu" class="py-24 lg:py-32 px-6 lg:px-14 border-t border-gold/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-saffron font-semibold">The Royal Dastarkhwan</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mt-2">Explore Our Menu</h2>
+        <p class="mt-3 text-sm sm:text-base text-muted">Filter by category or dietary preference. All prices in INR (₹), exclusive of GST.</p>
+      </div>
+
+      <!-- Category & Veg Filter Bar -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3 reveal">
+        <button onclick="filterMenu('all')" class="menu-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/40 transition-all" data-category="all">All Dishes</button>
+        <button onclick="filterMenu('biryani')" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/30 text-ivory/80 hover:border-gold transition-all" data-category="biryani">Signature Biryanis</button>
+        <button onclick="filterMenu('kebabs')" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/30 text-ivory/80 hover:border-gold transition-all" data-category="kebabs">Deccani Kebabs</button>
+        <button onclick="filterMenu('curries')" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/30 text-ivory/80 hover:border-gold transition-all" data-category="curries">Nizami Curries</button>
+        <button onclick="filterMenu('desserts')" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/30 text-ivory/80 hover:border-gold transition-all" data-category="desserts">Desserts &amp; Irani Chai</button>
+        <button id="veg-toggle" onclick="toggleVegOnly()" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 flex items-center gap-2 transition-all">
+          <span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span></span>
+          Veg Only
+        </button>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menu-grid" class="mt-12 grid md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation Section -->
+  <section id="reserve" class="py-24 px-6 lg:px-14 bg-charcoal relative border-t border-gold/15 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gold/5 blur-3xl pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-saffron font-semibold">Be Our Royal Guest</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mt-3 leading-tight">
+          Reserve Your <span class="text-gold italic">Darbar Experience</span>
+        </h2>
+        <p class="mt-4 text-ivory/75 text-sm sm:text-base leading-relaxed">
+          Whether it is an intimate candlelit dinner, a family dawat, or a private corporate gathering, our hospitality team will curate the ideal table for you.
+        </p>
+
+        <div class="mt-8 space-y-4 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="text-gold mt-0.5">✦</span>
+            <div>
+              <p class="font-semibold text-ivory">Indoor Royal Dining Hall</p>
+              <p class="text-muted text-xs">Chandelier-lit Nizam-inspired interiors with live ghazal evenings (Fri–Sun).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-gold mt-0.5">✦</span>
+            <div>
+              <p class="font-semibold text-ivory">Jubilee Breeze Rooftop Lounge</p>
+              <p class="text-muted text-xs">Open-air terrace overlooking Road No. 36 skyline.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-gold mt-0.5">✦</span>
+            <div>
+              <p class="font-semibold text-ivory">Private Shahi Majlis (Up to 18 Guests)</p>
+              <p class="text-muted text-xs">Dedicated butler service and bespoke tasting menu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Booking Form -->
+      <div class="lg:col-span-7 reveal">
+        <div class="rounded-3xl bg-cardbg border border-gold/30 p-7 sm:p-10 shadow-2xl">
+          <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-muted mb-2">Full Name *</label>
+                <input type="text" id="res-name" required placeholder="e.g., Arjun Reddy" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-muted mb-2">Phone / WhatsApp *</label>
+                <input type="tel" id="res-phone" required placeholder="+91 98490 XXXXX" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-muted mb-2">Date *</label>
+                <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-muted mb-2">Time Slot *</label>
+                <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                  <option value="12:30 PM">12:30 PM (Lunch)</option>
+                  <option value="01:30 PM">01:30 PM (Lunch)</option>
+                  <option value="07:30 PM" selected>07:30 PM (Dinner)</option>
+                  <option value="08:30 PM">08:30 PM (Prime Dinner)</option>
+                  <option value="09:45 PM">09:45 PM (Late Dinner)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-muted mb-2">Guests *</label>
+                <select id="res-guests" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                  <option value="2 Guests">2 Guests</option>
+                  <option value="4 Guests" selected>4 Guests</option>
+                  <option value="6 Guests">6 Guests</option>
+                  <option value="8+ Guests">8+ Guests (Family Dawat)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-muted mb-2">Seating Preference</label>
+              <div class="grid grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="seating" value="Royal Dining Hall" checked class="peer sr-only" />
+                  <div class="text-center py-2.5 px-2 rounded-xl border border-gold/25 bg-obsidian text-xs text-ivory/80 peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-gold font-medium transition-all">
+                    Royal Hall
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="seating" value="Rooftop Lounge" class="peer sr-only" />
+                  <div class="text-center py-2.5 px-2 rounded-xl border border-gold/25 bg-obsidian text-xs text-ivory/80 peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-gold font-medium transition-all">
+                    Rooftop Lounge
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="seating" value="Private Majlis" class="peer sr-only" />
+                  <div class="text-center py-2.5 px-2 rounded-xl border border-gold/25 bg-obsidian text-xs text-ivory/80 peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-gold font-medium transition-all">
+                    Private Majlis
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-shimmer w-full py-4 rounded-xl bg-gold text-obsidian font-bold text-sm uppercase tracking-widest hover:bg-goldlight transition-all shadow-lg shadow-gold/15">
+              Confirm Table Reservation
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Banner -->
+          <div id="reservation-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-ivory">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+              <div>
+                <h4 class="font-serif text-xl font-bold text-emerald-300">Aadaab! Your Table is Reserved.</h4>
+                <p id="confirmation-details" class="text-xs sm:text-sm text-ivory/85 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambience Gallery & Guest Reviews -->
+  <section id="gallery" class="py-24 px-6 lg:px-14 border-t border-gold/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs uppercase tracking-[0.28em] text-saffron font-semibold">Visual Feast &amp; Accolades</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ivory mt-2">Inside Deccan Darbar</h2>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+        <div class="col-span-2 row-span-2 relative rounded-2xl overflow-hidden group border border-gold/20 h-80 md:h-auto">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Royal Chandelier Dining Hall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+            <span class="font-serif text-lg text-gold">The Grand Nizam Dining Hall</span>
+          </div>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden group border border-gold/20 h-44 md:h-52">
+          <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=700&q=80" alt="Rooftop Ambience" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-serif text-base text-gold">Jubilee Terrace</span>
+          </div>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden group border border-gold/20 h-44 md:h-52">
+          <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80" alt="Tandoor Platter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-serif text-base text-gold">Charcoal Kebab Platter</span>
+          </div>
+        </div>
+        <div class="col-span-2 relative rounded-2xl overflow-hidden group border border-gold/20 h-44 md:h-52">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=80" alt="Irani Chai and Osmania Biscuits" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="font-serif text-base text-gold">Samovar Irani Chai &amp; Osmania Biscuits</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="mt-16 grid md:grid-cols-3 gap-6 reveal">
+        <div class="p-6 rounded-2xl bg-cardbg border border-gold/20">
+          <div class="text-gold text-sm">★★★★★</div>
+          <p class="mt-3 text-sm text-ivory/85 italic leading-relaxed">
+            “Easily the finest Kachchi Gosht Biryani in Jubilee Hills. The aroma when they break the dum seal at your table is unforgettable.”
+          </p>
+          <p class="mt-4 text-xs font-semibold text-gold uppercase tracking-wider">— Vikramaditya Rao, Banjara Hills</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cardbg border border-gold/20">
+          <div class="text-gold text-sm">★★★★★</div>
+          <p class="mt-3 text-sm text-ivory/85 italic leading-relaxed">
+            “Hosted our parents’ 25th anniversary in the Private Majlis. Impeccable service, melt-in-the-mouth Pathar Ka Gosht, and soulful live ghazals.”
+          </p>
+          <p class="mt-4 text-xs font-semibold text-gold uppercase tracking-wider">— Dr. Ayesha Siddiqui, Gachibowli</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cardbg border border-gold/20">
+          <div class="text-gold text-sm">★★★★★</div>
+          <p class="mt-3 text-sm text-ivory/85 italic leading-relaxed">
+            “Even their vegetarian Subz Nizami Handi and Zafrani Double Ka Meetha rival the best royal kitchens. A must-visit Hyderabad gem.”
+          </p>
+          <p class="mt-4 text-xs font-semibold text-gold uppercase tracking-wider">— Sneha Kulkarni, Madhapur</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <footer id="location" class="bg-charcoal border-t border-gold/20 pt-20 pb-12 px-6 lg:px-14">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-gold/15">
+      <div>
+        <span class="font-serif text-2xl font-bold text-ivory">DECCAN DARBAR</span>
+        <p class="text-xs uppercase tracking-[0.25em] text-gold mt-1">Royal Hyderabadi Dining</p>
+        <p class="mt-4 text-sm text-muted leading-relaxed">
+          Celebrating the culinary artistry of Hyderabad with slow-cooked heritage recipes, warm hospitality, and timeless elegance.
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          <a href="https://wa.me/919849012345?text=Hello%20Deccan%20Darbar%2C%20I%20would%20like%20to%20enquire%20about%20a%20table." target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-medium hover:bg-emerald-600/30 transition-all">
+            WhatsApp Concierge
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-gold">Visit Us</h4>
+        <p class="mt-3 text-sm text-ivory/85 leading-relaxed">
+          Plot 742, Road No. 36,<br/>
+          Jubilee Hills, Near Peddamma Temple,<br/>
+          Hyderabad, Telangana 500033
+        </p>
+        <p class="mt-3 text-xs text-muted">Valet Parking Available</p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-gold">Opening Hours</h4>
+        <ul class="mt-3 space-y-2 text-sm text-ivory/85">
+          <li><span class="text-muted">Lunch:</span> 12:00 PM – 03:30 PM</li>
+          <li><span class="text-muted">Hi-Tea &amp; Chai:</span> 04:00 PM – 06:30 PM</li>
+          <li><span class="text-muted">Royal Dinner:</span> 07:00 PM – 11:30 PM</li>
+        </ul>
+        <p class="mt-3 text-sm text-gold font-medium">
+          <a href="tel:+914023558899">+91 40 2355 8899</a>
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-gold">Order Online</h4>
+        <p class="mt-3 text-sm text-muted">Craving royal biryani at home? Order via our delivery partners or direct takeaway.</p>
+        <div class="mt-4 flex flex-col gap-2.5">
+          <a href="#menu" class="px-4 py-2.5 rounded-xl bg-saffron/15 border border-saffron/40 text-saffron text-xs font-semibold text-center hover:bg-saffron hover:text-obsidian transition-all">
+            Order Direct Takeaway (10% Off)
+          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://www.swiggy.com" target="_blank" rel="noopener" class="py-2 rounded-xl border border-gold/25 text-center text-xs text-ivory/80 hover:border-gold">Swiggy</a>
+            <a href="https://www.zomato.com" target="_blank" rel="noopener" class="py-2 rounded-xl border border-gold/25 text-center text-xs text-ivory/80 hover:border-gold">Zomato</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-4">
+      <p>© 2026 Deccan Darbar Hospitality Pvt. Ltd., Hyderabad. All rights reserved.</p>
+      <p>FSSAI Lic. No. 13624011000842 · Prices in INR (₹)</p>
+    </div>
+  </footer>
+
+  <!-- Slide-over Order Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-charcoal border-l border-gold/30 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-gold/20">
+          <h3 class="font-serif text-2xl font-bold text-gold">Your Royal Order</h3>
+          <button onclick="toggleCart()" class="text-muted hover:text-ivory text-xl">✕</button>
+        </div>
+        <div id="cart-items" class="mt-5 space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+          <p class="text-sm text-muted text-center py-10">Your dastarkhwan is empty. Add dishes from the menu.</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-gold/20">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span class="text-muted">Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-ivory">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-xs text-muted mb-4">
+          <span>GST (5%)</span>
+          <span id="cart-gst">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-gold mb-5">
+          <span>Total Payable</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <button onclick="checkoutOrder()" class="btn-shimmer w-full py-3.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-widest hover:bg-goldlight transition-all">
+          Place Takeaway Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-gold text-obsidian font-semibold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Added to your order!
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
